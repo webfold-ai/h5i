@@ -93,3 +93,13 @@ h5i ui                                       # Dashboard: Launch the local web U
 ## 5. License
 
 h5i is licensed under the Apache License 2.0. See [LICENSE](LICENSE).
+
+## Fork notice
+
+This repository is a fork of [h5i-dev/h5i](https://github.com/h5i-dev/h5i). The README above is upstream's. The licence is Apache-2.0 ([LICENSE](LICENSE)).
+
+What differs from upstream (a few commits on this side): dependency updates that clear every RustSec advisory in the workspace, small related edits in `crates/h5i-core` and `src/cli/boxes.rs`, a new `.cargo/audit.toml`, and a changed `deny.toml`. The features and claims above are upstream's and were not tested by Webfold AI.
+
+## Security contact
+
+See [SECURITY.md](SECURITY.md). Report privately as that file describes. Do not open a public issue.
