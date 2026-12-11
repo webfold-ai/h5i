@@ -62,7 +62,7 @@ and examples.
 
 This repository is Webfold's fork of `nocompiler-dev/h5i`. Reports about the fork go
 to security@webfold.ai, the disclosure address on the trust page; the upstream
-address above remains for upstream h5i.
+reporting route above remains for upstream h5i.
 
 ## Contact
 
