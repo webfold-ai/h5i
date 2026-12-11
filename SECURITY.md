@@ -57,3 +57,13 @@ Use `h5i websec` and `h5i recon` only against systems you own or have written
 permission to test. Capture may store complete requests and responses, including
 credentials; enable and share it with care. Use fake tokens in reports, tests,
 and examples.
+
+## Webfold's fork
+
+This repository is Webfold's fork of `nocompiler-dev/h5i`. Reports about the fork go
+to security@webfold.ai, the disclosure address on the trust page; the upstream
+address above remains for upstream h5i.
+
+## Contact
+
+Security: security@webfold.ai. Privacy requests: privacy@webfold.ai.
