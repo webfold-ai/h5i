@@ -2779,16 +2779,16 @@ mod tests {
         let mut pol = policy();
         pol.ro_binds = vec![RoBind {
             backing: PathBuf::from("/host/cache/cargo"),
-            target: PathBuf::from("/root/.cargo/registry"),
+            target: PathBuf::from("/cache/cargo/registry"),
         }];
         pol.cache_write = Some(RoBind {
             backing: PathBuf::from("/host/cache/npm"),
-            target: PathBuf::from("/root/.npm"),
+            target: PathBuf::from("/cache/npm"),
         });
         let a = argv_for(&pol, &NetPlan::None, None);
         let dirs = window(&a, "--mount-dir");
-        assert!(dirs.contains(&"/host/cache/cargo:/root/.cargo/registry:ro"), "{dirs:?}");
-        assert!(dirs.contains(&"/host/cache/npm:/root/.npm:rw"), "{dirs:?}");
+        assert!(dirs.contains(&"/host/cache/cargo:/cache/cargo/registry:ro"), "{dirs:?}");
+        assert!(dirs.contains(&"/host/cache/npm:/cache/npm:rw"), "{dirs:?}");
     }
 
     #[test]
@@ -2987,7 +2987,7 @@ mod tests {
         let mut mounted = policy();
         mounted.ro_binds = vec![RoBind {
             backing: "/host/cache".into(),
-            target: "/root/.cache".into(),
+            target: "/cache".into(),
         }];
         let d = create_argv_for(&mounted, &NetPlan::None, GUEST_NAME_PLACEHOLDER);
         assert_ne!(name_a, guest_name(Path::new("/h5i/envs/e1/work"), &d));
@@ -3100,7 +3100,7 @@ mod tests {
         let mut pol = policy();
         pol.ro_binds = vec![RoBind {
             backing: "/host/cache".into(),
-            target: "/root/.cache".into(),
+            target: "/cache".into(),
         }];
         pol.private_binds = vec![PrivateBind {
             backing: "/host/private".into(),
@@ -3320,7 +3320,7 @@ mod tests {
         assert!(reuse_available(&pol), "an ordinary run reuses");
         pol.cache_write = Some(RoBind {
             backing: "/host/cache".into(),
-            target: "/root/.cache".into(),
+            target: "/cache".into(),
         });
         assert!(
             !reuse_available(&pol),

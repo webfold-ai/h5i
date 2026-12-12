@@ -112,7 +112,7 @@ mod tests {
     const SAMPLE: &str = "\
 22 21 0:20 / /work rw,relatime shared:1 - ext4 /dev/sda1 rw
 23 22 0:20 /cfg /work/.claude/settings.json ro,relatime - ext4 /dev/sda1 ro
-24 21 0:21 / /root/.npm ro,relatime - ext4 /dev/sda1 ro";
+24 21 0:21 / /cache/npm ro,relatime - ext4 /dev/sda1 ro";
 
     fn exp(target: &str, ro: bool) -> ExpectedMount {
         ExpectedMount { target: target.into(), read_only: ro }
@@ -123,7 +123,7 @@ mod tests {
         let plan = vec![
             exp("/work", false),
             exp("/work/.claude/settings.json", true),
-            exp("/root/.npm", true),
+            exp("/cache/npm", true),
         ];
         assert!(audit_mounts(&plan, SAMPLE).is_empty());
     }
@@ -171,7 +171,7 @@ mod tests {
     fn rw_plan_ignores_realized_ro() {
         // A writable plan is not violated by a stricter realized ro (narrower
         // is the fail-closed direction; only widening is a fault).
-        let plan = vec![exp("/root/.npm", false)];
+        let plan = vec![exp("/cache/npm", false)];
         assert!(audit_mounts(&plan, SAMPLE).is_empty());
     }
 }
